@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stand-alone tools &mdash; SFRmaker 0.14.0.post0.dev0+gf6f52b1 documentation</title>
+  <title>Stand-alone tools &mdash; SFRmaker 0.14.0.post1.dev0+ge4b6fbe documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
@@ -16,7 +16,7 @@
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=0921dceb"></script>
+      <script src="../_static/documentation_options.js?v=6a9f3835"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -137,9 +137,9 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%%capture</span>
-<span class="n">lns</span> <span class="o">=</span> <span class="n">sfrmaker</span><span class="o">.</span><span class="n">Lines</span><span class="o">.</span><span class="n">from_nhdplus_v2</span><span class="p">(</span><span class="n">NHDPlus_paths</span><span class="o">=</span><span class="s1">&#39;../tylerforks/NHDPlus/&#39;</span><span class="p">,</span>
-                            <span class="n">bbox_filter</span><span class="o">=</span><span class="s1">&#39;../tylerforks/grid.shp&#39;</span><span class="p">)</span>
-<span class="n">m</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">modflow</span><span class="o">.</span><span class="n">Modflow</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;tf.nam&#39;</span><span class="p">,</span> <span class="n">model_ws</span><span class="o">=</span><span class="s1">&#39;../tylerforks/tylerforks&#39;</span><span class="p">)</span>
+<span class="n">lns</span> <span class="o">=</span> <span class="n">sfrmaker</span><span class="o">.</span><span class="n">Lines</span><span class="o">.</span><span class="n">from_nhdplus_v2</span><span class="p">(</span><span class="n">NHDPlus_paths</span><span class="o">=</span><span class="s1">'../tylerforks/NHDPlus/'</span><span class="p">,</span>
+                            <span class="n">bbox_filter</span><span class="o">=</span><span class="s1">'../tylerforks/grid.shp'</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">modflow</span><span class="o">.</span><span class="n">Modflow</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'tf.nam'</span><span class="p">,</span> <span class="n">model_ws</span><span class="o">=</span><span class="s1">'../tylerforks/tylerforks'</span><span class="p">)</span>
 <span class="n">mg</span> <span class="o">=</span> <span class="n">flopy</span><span class="o">.</span><span class="n">discretization</span><span class="o">.</span><span class="n">StructuredGrid</span><span class="p">(</span><span class="n">delr</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">dis</span><span class="o">.</span><span class="n">delr</span><span class="o">.</span><span class="n">array</span> <span class="o">*</span> <span class="mf">.3048</span><span class="p">,</span>  <span class="c1"># cell spacing along a row</span>
                                          <span class="n">delc</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">dis</span><span class="o">.</span><span class="n">delc</span><span class="o">.</span><span class="n">array</span> <span class="o">*</span> <span class="mf">.3048</span><span class="p">,</span>  <span class="c1"># cell spacing along a column</span>
                                          <span class="n">xoff</span><span class="o">=</span><span class="mi">682688</span><span class="p">,</span> <span class="n">yoff</span><span class="o">=</span><span class="mi">5139052</span><span class="p">,</span>  <span class="c1"># lower left corner of model grid</span>
@@ -147,7 +147,7 @@
                                          <span class="c1"># projected coordinate system of model (UTM NAD27 zone 15 North)</span>
                                          <span class="n">crs</span><span class="o">=</span><span class="mi">26715</span>
                                          <span class="p">)</span>
-<span class="n">sfr</span> <span class="o">=</span> <span class="n">lns</span><span class="o">.</span><span class="n">to_sfr</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">mg</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">model_length_units</span><span class="o">=</span><span class="s1">&#39;feet&#39;</span><span class="p">)</span>
+<span class="n">sfr</span> <span class="o">=</span> <span class="n">lns</span><span class="o">.</span><span class="n">to_sfr</span><span class="p">(</span><span class="n">grid</span><span class="o">=</span><span class="n">mg</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">model_length_units</span><span class="o">=</span><span class="s1">'feet'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -169,7 +169,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">routing</span> <span class="o">=</span> <span class="n">make_graph</span><span class="p">(</span><span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">&#39;nseg&#39;</span><span class="p">],</span> <span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">&#39;outseg&#39;</span><span class="p">])</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">routing</span> <span class="o">=</span> <span class="n">make_graph</span><span class="p">(</span><span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">'nseg'</span><span class="p">],</span> <span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">'outseg'</span><span class="p">])</span>
 <span class="n">routing</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -187,7 +187,7 @@
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">routing</span> <span class="o">=</span> <span class="n">make_graph</span><span class="p">(</span><span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">&#39;nseg&#39;</span><span class="p">],</span> <span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">&#39;outseg&#39;</span><span class="p">],</span> <span class="n">one_to_many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">routing</span> <span class="o">=</span> <span class="n">make_graph</span><span class="p">(</span><span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">'nseg'</span><span class="p">],</span> <span class="n">sfr</span><span class="o">.</span><span class="n">segment_data</span><span class="p">[</span><span class="s1">'outseg'</span><span class="p">],</span> <span class="n">one_to_many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">routing</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 </pre></div>
 </div>
@@ -319,19 +319,19 @@ No non-zero values of flow to export!
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reach_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">sfr</span><span class="o">.</span><span class="n">reach_data</span><span class="p">)</span>
-<span class="n">reach_data</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">reach_data</span><span class="p">[</span><span class="s1">&#39;reachID&#39;</span><span class="p">]</span>
+<span class="n">reach_data</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">reach_data</span><span class="p">[</span><span class="s1">'reachID'</span><span class="p">]</span>
 
-<span class="n">reach_routing</span> <span class="o">=</span> <span class="n">make_graph</span><span class="p">(</span><span class="n">reach_data</span><span class="p">[</span><span class="s1">&#39;reachID&#39;</span><span class="p">],</span> <span class="n">reach_data</span><span class="p">[</span><span class="s1">&#39;outreach&#39;</span><span class="p">],</span> <span class="n">one_to_many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">reach_routing</span> <span class="o">=</span> <span class="n">make_graph</span><span class="p">(</span><span class="n">reach_data</span><span class="p">[</span><span class="s1">'reachID'</span><span class="p">],</span> <span class="n">reach_data</span><span class="p">[</span><span class="s1">'outreach'</span><span class="p">],</span> <span class="n">one_to_many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">path</span> <span class="o">=</span> <span class="n">find_path</span><span class="p">(</span><span class="n">reach_routing</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 
-<span class="c1"># leave off the outlet segment (0; which doesn&#39;t exist) when getting the elevations</span>
+<span class="c1"># leave off the outlet segment (0; which doesn't exist) when getting the elevations</span>
 <span class="n">path_reach_data</span> <span class="o">=</span> <span class="n">reach_data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">path</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
-<span class="n">elevations</span> <span class="o">=</span> <span class="n">path_reach_data</span><span class="p">[</span><span class="s1">&#39;strtop&#39;</span><span class="p">]</span>
-<span class="n">distances_mi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">path_reach_data</span><span class="p">[</span><span class="s1">&#39;rchlen&#39;</span><span class="p">])</span><span class="o">/</span><span class="mi">5280</span>  <span class="c1"># distance along path in miles</span>
+<span class="n">elevations</span> <span class="o">=</span> <span class="n">path_reach_data</span><span class="p">[</span><span class="s1">'strtop'</span><span class="p">]</span>
+<span class="n">distances_mi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">path_reach_data</span><span class="p">[</span><span class="s1">'rchlen'</span><span class="p">])</span><span class="o">/</span><span class="mi">5280</span>  <span class="c1"># distance along path in miles</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">distances_mi</span><span class="p">,</span> <span class="n">elevations</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Streambed elevation, in feet&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Distance in River miles&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Streambed elevation, in feet'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Distance in River miles'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -408,7 +408,7 @@ Text(0.5, 0, &#39;Distance in River miles&#39;)
 
   <div role="contentinfo">
     <p>
-      <span class="lastupdated">Last updated on Aug 07, 2026.
+      <span class="lastupdated">Last updated on Dec 29, 2026.
       </span></p>
   </div>
 

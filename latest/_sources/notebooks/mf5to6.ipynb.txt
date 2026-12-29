@@ -14,10 +14,10 @@
    "execution_count": 1,
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-08-07T13:45:11.109265Z",
-     "iopub.status.busy": "2026-08-07T13:45:11.109096Z",
-     "iopub.status.idle": "2026-08-07T13:45:14.238197Z",
-     "shell.execute_reply": "2026-08-07T13:45:14.236381Z"
+     "iopub.execute_input": "2026-12-29T16:23:46.071483Z",
+     "iopub.status.busy": "2026-12-29T16:23:46.071106Z",
+     "iopub.status.idle": "2026-12-29T16:23:51.160440Z",
+     "shell.execute_reply": "2026-12-29T16:23:51.157588Z"
     }
    },
    "outputs": [
@@ -48,10 +48,10 @@
    "execution_count": 2,
    "metadata": {
     "execution": {
-     "iopub.execute_input": "2026-08-07T13:45:14.263201Z",
-     "iopub.status.busy": "2026-08-07T13:45:14.262659Z",
-     "iopub.status.idle": "2026-08-07T13:45:14.376271Z",
-     "shell.execute_reply": "2026-08-07T13:45:14.375160Z"
+     "iopub.execute_input": "2026-12-29T16:23:51.199928Z",
+     "iopub.status.busy": "2026-12-29T16:23:51.199253Z",
+     "iopub.status.idle": "2026-12-29T16:23:51.449423Z",
+     "shell.execute_reply": "2026-12-29T16:23:51.447217Z"
     }
    },
    "outputs": [
@@ -59,7 +59,13 @@
      "name": "stdout",
      "output_type": "stream",
      "text": [
-      "converting reach and segment data to package data...\n",
+      "converting reach and segment data to package data...\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
       "converting segment data to period data...\n",
       "wrote tf_mf6.sfr\n"
      ]
@@ -90,7 +96,7 @@
    "name": "python",
    "nbconvert_exporter": "python",
    "pygments_lexer": "ipython3",
-   "version": "3.14.6"
+   "version": "3.14.11"
   }
  },
  "nbformat": 4,
