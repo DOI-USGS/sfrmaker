@@ -1677,6 +1677,10 @@ def swb_runoff_to_csv(swb_runoff_netcdf_output, nhdplus_catchments_file,
         plt.close()
         print(f"wrote {runoff_area_outfile.with_suffix('.pdf')}")
 
+    # drop SWB cells that fall outside every catchment (rasterized as comid 0);
+    # they have no catchment geometry and can't be routed to SFR
+    df = df.loc[df['comid'] != 0]
+
     # SWB runoff is in average daily inches over each cell
     # convert to average daily volume for each cell
     # then sum by comid to get average daily volume by comid

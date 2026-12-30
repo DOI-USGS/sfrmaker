@@ -470,3 +470,24 @@ def test_preprocess_nhdplus_hr_waterbodies(project_root_path, outdir):
     assert '75004400012864' not in df['nhdplusid'].values
     for nhdplusid in drop_waterbodies:
         assert int(nhdplusid) not in df['nhdplusid'].values
+
+
+def test_swb_runoff_to_csv_partial_catchment_coverage(test_data_path, outdir):
+    """SWB cells outside every catchment should be dropped, not raise a KeyError."""
+    test_data_path = Path(test_data_path)
+    swb_netcdf_output = test_data_path / 'runoff__1999-01-01_to_2018-12-31__989_by_661.nc'
+    catchments = gpd.read_file(test_data_path / 'NHDPlus08/NHDPlusCatchment/Catchment.shp')
+    # keep only every other catchment, so some SWB cells fall outside all of them
+    subset = catchments.iloc[::2]
+    subset_file = Path(outdir, 'catchments_subset.shp')
+    subset.to_file(subset_file)
+    outfile = Path(outdir, 'swb_runoff_partial_coverage.csv')
+    aggregated = swb_runoff_to_csv(
+        swb_netcdf_output, subset_file,
+        runoff_output_variable='runoff',
+        catchment_id_col='FEATUREID',
+        output_length_units='meters',
+        outfile=outfile)
+    comids = aggregated.index.get_level_values('comid')
+    assert 0 not in comids
+    assert set(comids).issubset(set(subset['FEATUREID']))
